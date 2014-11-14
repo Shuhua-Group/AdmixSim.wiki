@@ -22,7 +22,9 @@
 
 1. Requirements
 
-   To run the simulator require java 1.6 or upper.
+    To run the simulator require java 1.6 or upper.
+   
+    Download URL: https://github.com/xyang619/AdmSimulator/releases
 
 2. Get command line help
 
