@@ -152,3 +152,18 @@
 	-p/--prefix	prefix of input file
 	-o/--output	prefix of output file
 
+###Couple with MS
+  It's very easy to couple with a coalescent simulator MS. For example, use MS to simulate two ancestral populations, whose Ne remains constant, i.e. Ne=5000, split 4000 generations ago, command as below:
+
+        ms 200 1 -t 2000 -r 2000 10000000 -I 2 100 100 -ej 0.2 2 1 -p 8 > simAnc.txt
+
+  Then just simply convert into the files needed in the admixture model simulator:
+
+        python convert.py simAnc.txt simAnc 200
+  
+  It will produce the map file and the ancestral haplotype file:
+        simAnc.map simAnc.hap
+
+  Afterwards, the simulated ancestral haplotypes could be used in the admixture model simulator, for example:
+
+        java -Xmx2g -jar AdmSimulator.jar -g 20 -k 2 -l 2 -f sim1.par -n 100 -p simAnc -o sim1
