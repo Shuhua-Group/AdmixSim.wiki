@@ -162,6 +162,7 @@
         python convert.py simAnc.txt simAnc 200
   
   It will produce the map file and the ancestral haplotype file:
+
         simAnc.map simAnc.hap
 
   Afterwards, the simulated ancestral haplotypes could be used in the admixture model simulator, for example:
