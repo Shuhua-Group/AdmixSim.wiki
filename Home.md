@@ -145,12 +145,13 @@
 
 	-h/--help	print help message
 	-g/--gen	generation since admixture
-	-k/--nanc	number of ancestral population
+	-k/--nanc	number of ancestral populations
 	-l/--len	length of chromosome to be simulated
-	-f/--file	file name of model description parameters
-	-n/--samp	number of haplotypes sampled from admixed population
+	-f/--file	model description parameter file
+	-n/--samp	number of individuals sampled
 	-p/--prefix	prefix of input file
 	-o/--output	prefix of output file
+	-s/--seed	seed of random generator
 
 ###Couple with MS
   It's very easy to couple with a coalescent simulator MS. For example, use MS to simulate two ancestral populations, whose Ne remains constant, i.e. Ne=5000, split 4000 generations ago, command as below:
