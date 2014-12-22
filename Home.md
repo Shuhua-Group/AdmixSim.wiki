@@ -2,13 +2,13 @@
 
 1. Basic population model assumptions
 
-   The population in each generation evolve following standard Wright Fisher model without mutation and selection. That is, randomly sample two haplotypes from the population haplotype pool, pair them and recombine to form a new chromosome pair for next generation. Repeat this process until sampled N chromosome pair. Here N denote population size in specific generation.
+   The population in each generation evolves following standard Wright Fisher model without mutation and selection. That is, randomly sample two individuals from the population, and randomly choose one of the chromosomes in each individual, pair them and recombine to form a new chromosome pair for next generation. Repeat this process until sampled N chromosome pair. Here N denote population size in specific generation.
 
-    Recombination is model as a Poisson Process with rate 1.
+    Recombination is modeled as a Poisson Process along the chromosome with rate 1.
 
 2. What the admixture model simulator can do.
 
-   Here implemented a very flexible admixture model, in which:
+   Here implemented a very flexible admixture model simulator, in which:
 
     1). Can take arbitrary number of ancestral populations;
 
@@ -32,7 +32,7 @@
 
 2. Run with toy data
 
-        java -jar AdmSimulator.jar --gen 10 --nanc 2 10 10 --len 1.0 --file toy.par --samp 20 --prefix test --output test
+        java -jar AdmSimulator.jar --gen 10 --nanc 2 --len 1.0 --file toy.par --samp 20 --prefix test --output test
 
 ###Input and output
 
@@ -49,7 +49,7 @@
     Here is a complete example: 
 
         #set up number of haplotypes in each ancestral population to be sampled from
-        10	10
+        10	 10
         // #indicate start of population size and ancestral proportions for each generation
         100	0.5	0.5 #init population, two ancestral population, each contribute 50%
         100	0	0
