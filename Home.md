@@ -175,4 +175,4 @@
 
         java -Xmx2g -jar AdmSimulator.jar -g 20 -k 2 -l 2 -f sim1.par -n 100 -p simAnc -o sim1
 
-Notes: the software is free and open source, users are at their own risk and without any guaranteed. 
+Notes: the software is free and open source, users are at their own risk and without any guarantee. 
