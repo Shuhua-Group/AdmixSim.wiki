@@ -27,6 +27,7 @@
 2. Obtain Admsimulator
 
     AdmSimulator can be either downloaded directly from the release from the URL: https://github.com/xyang619/AdmSimulator/releases or cloned from github repository by
+
          git clone https://github.com/xyang619/AdmSimulator.git
 
 
