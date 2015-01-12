@@ -1,8 +1,8 @@
-###Model Description
+###Descriptions
 
-1. Basic population model assumptions
+1. Population model assumptions
 
-   The population in each generation evolves following standard Wright Fisher model without mutation and selection. That is, randomly sample two individuals from the population, and randomly choose one of the chromosomes in each individual, pair them and recombine to form a new chromosome pair for next generation. Repeat this process until sampled N chromosome pair. Here N denote population size in specific generation.
+    The population in each generation evolves following standard Wright Fisher model without mutation and selection. That is, randomly sample two individuals from the population, and randomly choose one of the chromosomes in each individual, pair them and recombine to form a new chromosome pair for next generation. Repeat this process until sampled N chromosome pair. Here N denotes population size in specific generation.
 
     Recombination is modeled as a Poisson Process along the chromosome with rate 1.
 
@@ -22,15 +22,19 @@
 
 1. Requirements
 
-    To run the simulator require java 1.6 or upper.
+    To run the simulator, java 1.6 or upper is required.
    
-    Download URL: https://github.com/xyang619/AdmSimulator/releases
+2. Obtain Admsimulator
+
+    AdmSimulator can be either downloaded directly from the release from the URL: https://github.com/xyang619/AdmSimulator/releases or cloned from github repository by
+         git clone https://github.com/xyang619/AdmSimulator.git
+
 
 2. Get command line help
 
         java -jar AdmSimulator.jar -h  or java -jar AdmSimulator.jar --help
 
-2. Run with toy data
+2. Run it with toy data
 
         java -jar AdmSimulator.jar --gen 10 --nanc 2 --len 1.0 --file toy.par --samp 20 --prefix test --output test
 
@@ -62,7 +66,7 @@
         100	0	0 #population size decrease to 100
         100	0	0
 
-    It's simple to implemented HI, GA or CGFR or CGFD model as described in Jin Wenfei et al.
+    It's quite simple to implemented HI, GA or CGFR or CGFD models as described in Jin Wenfei et al (2012) AJHG.
 
     HI model:
 
@@ -113,7 +117,7 @@
 
     3). Haplotype file
 
-    The haplotypes of ancestral populations to be sampled from are combined in one file, one haplotype per line. And the first n1 lines corresponding to first ancestral population, second n2 lines corresponding to second ancestral population and so on. In which the number of ancestral populations and number of haplotype for each ancestral population are given in model description file.
+    The haplotypes of ancestral populations to be sampled from are combined in one file, one haplotype per line. The first n1 lines correspond to haplotypes for first ancestral population, second n2 lines correspond to haplotypes for second ancestral population and so on. In which the number of ancestral populations and the number of haplotypes for each ancestral population ((n1, n2 and so on) are given in model description file.
 
     Here is an example:
 
@@ -126,13 +130,13 @@
 
 2. Output file
 
-    1). Mixed haplotypes
+    1). Admixed haplotypes
 
-    Same as input haplotype file
+    Record the haplotypes from the individuals sampled from the admixed population, format is the same as input haplotype file
 
     2). Segment file
 
-    In which record the start, end and which ancestral that segment comes from. one segment per line.
+    In which record the start, end and which ancestral that segment comes from. Each line corresponds to one chromosomal segment.
  
     Here is an example:
 
