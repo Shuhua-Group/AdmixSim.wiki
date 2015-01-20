@@ -37,7 +37,7 @@
 
 2. Run it with toy data
 
-        java -jar AdmixSim.jar --gen 10 --nanc 2 --leng 1.0 --file toy.par --samp 20 --input test --output test
+        java -jar AdmixSim.jar --gen 10 --nanc 2 --leng 1.0 --file toy.par --samp 20 --input test --output test_out
 
 ###Input and output
 
