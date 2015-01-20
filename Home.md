@@ -33,11 +33,11 @@
 
 2. Get command line help
 
-        java -jar AdmSimulator.jar -h  or java -jar AdmSimulator.jar --help
+        java -jar AdmixSim.jar -h  or java -jar AdmixSim.jar --help
 
 2. Run it with toy data
 
-        java -jar AdmSimulator.jar --gen 10 --nanc 2 --len 1.0 --file toy.par --samp 20 --prefix test --output test
+        java -jar AdmixSim.jar --gen 10 --nanc 2 --leng 1.0 --file toy.par --samp 20 --input test --output test
 
 ###Input and output
 
@@ -148,15 +148,15 @@
 
 ###Complete arguments list
 
-	-h/--help	print help message
-	-g/--gen	generation since admixture
-	-k/--nanc	number of ancestral populations
-	-l/--len	length of chromosome to be simulated
-	-f/--file	model description parameter file
-	-n/--samp	number of individuals sampled
-	-p/--prefix	prefix of input file
-	-o/--output	prefix of output file
-	-s/--seed	seed of random generator
+        -h/--help       print help message [optional]
+        -f/--file       model description file [required]
+        -i/--input      prefix of input files [required]
+        -g/--gen        generations since admixture [optional, default: 1]
+        -k/--nanc       number of ancestral populations [optional, default: 2]
+        -l/--leng       length of chromosome to be simulated [optional, default: 1.0]
+        -n/--samp       number of individual(s) to be sampled [optional, default: 10]
+        -o/--output     prefix of output files [optional, default: output]
+        -s/--seed       seed of random generator [optional, default: current time]
 
 ###Couple with MS
   It's very easy to couple with a coalescent simulator MS. For example, use MS to simulate two ancestral populations, whose Ne remains constant, i.e. Ne=5000, split 4000 generations ago, command as below:
@@ -173,6 +173,6 @@
 
   Afterwards, the simulated ancestral haplotypes could be used in the admixture model simulator, for example:
 
-        java -Xmx2g -jar AdmSimulator.jar -g 20 -k 2 -l 2 -f sim1.par -n 100 -p simAnc -o sim1
+        java -Xmx2g -jar AdmixSim.jar -g 20 -k 2 -l 2 -f sim1.par -n 100 -i simAnc -o sim1
 
 Notes: the software is free and open source, users are at their own risk and without any guarantee. 
