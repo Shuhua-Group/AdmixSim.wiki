@@ -24,9 +24,9 @@
 
     To run the simulator, java 1.6 or upper is required.
    
-2. Obtain Admsimulator
+2. Obtain AdmixSim
 
-    AdmSimulator can be either downloaded directly from the release from the URL: https://github.com/xyang619/AdmSimulator/releases or cloned from github repository by
+    AdmixSim can be either downloaded directly from the release from the URL: https://github.com/xyang619/AdmSimulator/releases or cloned from github repository by
 
          git clone https://github.com/xyang619/AdmSimulator.git
 
