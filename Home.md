@@ -10,7 +10,7 @@
 
    Here implemented a very flexible admixture model simulator, in which:
 
-    1). Can take arbitrary number of ancestral populations;
+    1). Can take arbitrary number of parental populations;
 
     2). Can take arbitrary wave of population admixture;
 
@@ -26,9 +26,9 @@
    
 2. Obtain AdmixSim
 
-    AdmixSim can be either downloaded directly from the release from the URL: https://github.com/xyang619/AdmSimulator/releases or cloned from github repository by
+    AdmixSim can be either downloaded directly from the release from the URL: https://github.com/xyang619/AdmixSim/releases or cloned from github repository by
 
-         git clone https://github.com/xyang619/AdmSimulator.git
+         git clone https://github.com/xyang619/AdmixSim.git
 
 
 2. Get command line help
@@ -45,23 +45,23 @@
 
     1). model description file
 
-    firstly, in model description file, set up initial number of haplotypes to be sampled for ancestral populations
+    firstly, in model description file, set up initial number of haplotypes to be sampled for parental populations
 
-    secondly, set up the population size and ancestral proportions for each generation in one line
+    secondly, set up the population size and parental proportions for each generation in one line
 
     Note: anything follow "#" was treated as comments
 
     Here is a complete example: 
 
-        #set up number of haplotypes in each ancestral population to be sampled from
+        #set up number of haplotypes in each parental population to be sampled from
         10	 10
-        // #indicate start of population size and ancestral proportions for each generation
-        100	0.5	0.5 #init population, two ancestral population, each contribute 50%
+        // #indicate start of population size and parental proportions for each generation
+        100	0.5	0.5 #init population, two parental population, each contribute 50%
         100	0	0
-        100	0.1	0 #second wave admixture, with 10% gene flow from ancestral population 1
+        100	0.1	0 #second wave admixture, with 10% gene flow from parental population 1
         100	0	0
         100	0	0
-        100	0	0.2 #third wave admixture, with 20% gene flow from ancestral population 2
+        100	0	0.2 #third wave admixture, with 20% gene flow from parental population 2
         100	0	0
         150	0	0 #population increase to 150
         100	0	0 #population size decrease to 100
@@ -73,7 +73,7 @@
 
         10 10
         //
-        100	0.7	0.3 #init population, two ancestral population, contribute 70% and 30%
+        100	0.7	0.3 #init population, two parental population, contribute 70% and 30%
         100	0	0
         ......
         100	0	0
@@ -82,25 +82,25 @@
 
         10 10
         //
-        100	0.7	0.3 #init population, two ancestral population, contribute 70% and 30%
-        100	0.1	0.1
+        100	0.7	0.3 #init population, two parental population, contribute 70% and 30%
+        100	0.07	0.01
         ......
-        100	0.1	0.1
+        100	0.07	0.01
 
-    CGFD model:
+    CGFD(First parental population as gene flow donor) model:
 
         10 10
         //
-        100	0.7	0.3 #init population, two ancestral population, contribute 70% and 30%
+        100	0.1	0.9 #init population, two parental population, contribute 10% and 90%
         100	0.1	0
         ......
         100	0.1	0
 
-    CGFR model:
+    CGFR(First parental population as gene flow recipient) model:
 
         10 10
         //
-        100	0.7	0.3 #init population, two ancestral population, contribute 70% and 30%
+        100	0.9	0.1 #init population, two parental population, contribute 90% and 10%
         100	0	0.1
         ......
         100	0	0.1
@@ -118,7 +118,7 @@
 
     3). Haplotype file
 
-    The haplotypes of ancestral populations to be sampled from are combined in one file, one haplotype per line. The first n1 lines correspond to haplotypes for first ancestral population, second n2 lines correspond to haplotypes for second ancestral population and so on. In which the number of ancestral populations and the number of haplotypes for each ancestral population ((n1, n2 and so on) are given in model description file.
+    The haplotypes of parental populations to be sampled from are combined in one file, one haplotype per line. The first n1 lines correspond to haplotypes for first parental population, second n2 lines correspond to haplotypes for second parental population and so on. In which the number of parental populations and the number of haplotypes for each parental population ((n1, n2 and so on) are given in model description file.
 
     Here is an example:
 
@@ -137,7 +137,7 @@
 
     2). Segment file
 
-    In which record the start, end and which ancestral that segment comes from. Each line corresponds to one chromosomal segment.
+    In which record the start, end and which parental that segment comes from. Each line corresponds to one chromosomal segment.
  
     Here is an example:
 
@@ -152,14 +152,14 @@
         -f/--file       model description file [required]
         -i/--input      prefix of input files [required]
         -g/--gen        generations since admixture [optional, default: 1]
-        -k/--nanc       number of ancestral populations [optional, default: 2]
+        -k/--nanc       number of parental populations [optional, default: 2]
         -l/--leng       length of chromosome to be simulated [optional, default: 1.0]
         -n/--samp       number of individual(s) to be sampled [optional, default: 10]
         -o/--output     prefix of output files [optional, default: output]
         -s/--seed       seed of random generator [optional, default: current time]
 
 ###Couple with MS
-  It's very easy to couple with a coalescent simulator MS. For example, use MS to simulate two ancestral populations, whose Ne remains constant, i.e. Ne=5000, split 4000 generations ago, command as below:
+  It's very easy to couple with a coalescent simulator MS. For example, use MS to simulate two parental populations, whose Ne remains constant, i.e. Ne=5000, split 4000 generations ago, command as below:
 
         ms 200 1 -t 2000 -r 2000 10000000 -I 2 100 100 -ej 0.2 2 1 -p 8 > simAnc.txt
 
@@ -167,11 +167,11 @@
 
         python convert.py simAnc.txt simAnc 200
   
-  It will produce the map file and the ancestral haplotype file:
+  It will produce the map file and the parental haplotype file:
 
         simAnc.map simAnc.hap
 
-  Afterwards, the simulated ancestral haplotypes could be used in the admixture model simulator, for example:
+  Afterwards, the simulated parental haplotypes could be used in the admixture model simulator, for example:
 
         java -Xmx2g -jar AdmixSim.jar -g 20 -k 2 -l 2 -f sim1.par -n 100 -i simAnc -o sim1
 
