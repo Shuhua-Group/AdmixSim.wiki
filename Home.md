@@ -26,9 +26,9 @@
    
 2. Obtain AdmixSim
 
-    AdmixSim can be either downloaded directly from the release from the URL: https://github.com/xyang619/AdmixSim/releases or cloned from github repository by
+    AdmixSim can be either downloaded directly from the release from the URL: https://github.com/Shuhua-Group/AdmixSim/releases or cloned from github repository by
 
-         git clone https://github.com/xyang619/AdmixSim.git
+         git clone https://github.com/Shuhua-Group/AdmixSim.git
 
 
 2. Get command line help
